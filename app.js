@@ -1133,7 +1133,7 @@ function joinSheet(pre = '') {
         useState({ code, records: {}, outbox: {}, cursor: null });
         await sync(); history.replaceState(null, '', location.pathname + '#home'); start();
         members().length ? whoAmISheet(true) : memberSheet(null, { forMe: true });
-      } catch (x) { console.warn(x); err.textContent = '😕 אין חיבור לשרת כרגע. נסו שוב עוד רגע'; btn.disabled = false; btn.textContent = '🚪 כניסה'; }
+      } catch (x) { console.warn(x); err.textContent = /too many attempts/.test(x.message) ? '⏳ היו הרבה ניסיונות עם קוד לא נכון. נסו שוב בעוד רבע שעה' : '😕 אין חיבור לשרת כרגע. נסו שוב עוד רגע'; btn.disabled = false; btn.textContent = '🚪 כניסה'; }
     };
   });
 }
