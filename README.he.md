@@ -6,6 +6,8 @@
 
 <p align="center"><a href="README.md"><img src="docs/readme/lang-en.svg" height="44" alt="Read in English"></a></p>
 
+<p align="center" id="sk-design"><b>🎨 <a href="theme.css">עיצוב משלו</a>:</b> בית חמים: טרקוטה, מרווה ושמנת, בית קטן שהחלונות שלו נדלקים, עשן מהארובה ורשימה משפחתית שמסמנת את עצמה.<br>בסרגל העליון יש תפריט <b>⚙️ הגדרות</b> אחד ושקט (שפה, מצב כהה), והוא לא זז.</p>
+
 <p align="center">
   <a href="https://noyaadivi.github.io/nestly/"><img src="https://img.shields.io/badge/%D7%9C%D7%90%D7%AA%D7%A8_%D7%94%D7%97%D7%99-D4EBFB?style=for-the-badge&logo=googlechrome&logoColor=1B2D5C" alt="לאתר החי"></a>
   <a href="supabase.sql"><img src="https://img.shields.io/badge/%D7%9C%D7%9E%D7%A1%D7%93_%D7%94%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D-DCF5EC?style=for-the-badge&logo=supabase&logoColor=22745A" alt="למסד הנתונים"></a>
@@ -104,7 +106,7 @@
     <td valign="top" width="33%" dir="rtl">
       <p><b>✨ פסטלי ומלא תנועה</b></p>
       <ul>
-        <li><a href="styles.css"><b>צבעים מתוך הלוגו</b></a>: כחול כהה, תכלת, מנטה, לילך וורוד עדין</li>
+        <li><a href="theme.css"><b>עיצוב בית חמים</b></a>: טרקוטה, מרווה ושמנת</li>
         <li><b>גרדיאנטים זורמים</b>, רקע זוהר רך וכרטיסי זכוכית</li>
         <li><a href="fx.js"><b>חשיפה בגלילה, הטיית כרטיסים, אדוות</b></a> ונצנצים</li>
         <li><a href="faq.js"><b>שאלות נפוצות עם חיפוש</b></a> ומדריך קצר "איך זה עובד"</li>
@@ -234,7 +236,7 @@ nestly/
 <details>
 <summary><b>🙏 קרדיטים</b></summary>
 
-אימוג׳י מהגופן של המכשיר · גופנים [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL Open Font License) · קודי QR באמצעות [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT)
+אימוג׳י מהגופן של המכשיר · גופנים [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Varela Round](https://fonts.google.com/specimen/Varela+Round) (SIL OFL) · קודי QR באמצעות [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT)
 </details>
 
 <a name="contact"></a>

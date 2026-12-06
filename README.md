@@ -4,6 +4,8 @@
 
 <p align="center"><a href="README.he.md"><img src="docs/readme/lang-he.svg" height="44" alt="לגרסה בעברית"></a></p>
 
+<p align="center" id="sk-design"><b>🎨 <a href="theme.css">Its own design</a>:</b> a cozy home: warm terracotta, sage and cream, a little house whose windows light up, chimney smoke and a family list that ticks itself off.<br>The top bar keeps one quiet <b>⚙️ Settings</b> menu (language, dark mode) and never shifts.</p>
+
 <p align="center">
   <a href="https://noyaadivi.github.io/nestly/"><img src="https://img.shields.io/badge/Open_live_site-D4EBFB?style=for-the-badge&logo=googlechrome&logoColor=1B2D5C" alt="Open live site"></a>
   <a href="supabase.sql"><img src="https://img.shields.io/badge/See_the_database-DCF5EC?style=for-the-badge&logo=supabase&logoColor=22745A" alt="See the database"></a>
@@ -102,7 +104,7 @@
     <td valign="top" width="33%">
       <p><b>✨ Pastel and full of motion</b></p>
       <ul>
-        <li><a href="styles.css"><b>Colors from the logo</b></a>: navy, sky, mint, lilac and blush</li>
+        <li><a href="theme.css"><b>A cozy home design</b></a>: terracotta, sage and cream</li>
         <li><b>Flowing gradients</b>, a soft aurora background and glass cards</li>
         <li><a href="fx.js"><b>Scroll reveals, card tilt, ripples</b></a> and sparkle bursts</li>
         <li><a href="faq.js"><b>Searchable FAQ</b></a> and a quick "how it works" guide</li>
@@ -221,7 +223,7 @@ nestly/
 <details>
 <summary><b>🙏 Credits</b></summary>
 
-Emoji by your device's system font · Fonts [Rubik](https://fonts.google.com/specimen/Rubik) and [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL Open Font License) · QR codes by [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT)
+Emoji by your device's system font · Fonts [Rubik](https://fonts.google.com/specimen/Rubik) and [Varela Round](https://fonts.google.com/specimen/Varela+Round) (SIL OFL) · QR codes by [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT)
 </details>
 
 <a name="contact"></a>

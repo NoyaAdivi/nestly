@@ -1,0 +1,92 @@
+/* =====================================================================
+   Nestly · "Cozy home" design
+   Warm terracotta, sage and cream: a little house whose windows light up
+   one by one, smoke from the chimney, a family list ticking itself off.
+   The top bar stays in one place and keeps the same size on every page.
+   ===================================================================== */
+:root{
+  --sk-paper:#fffaf3; --sk-ink:#3b2f2a; --sk-line:#eedccb; --sk-soft:#fbeee2; --sk-accent:#c0603a; --sk-shadow:rgba(120,70,40,.12);
+  --sk-display:"Rubik Bubbles","Rubik",system-ui,sans-serif; --sk-body:"Rubik",system-ui,sans-serif;
+  --ns-terra:#f6c3a6; --ns-terra-d:#b4552c; --ns-sage:#d3e8cf; --ns-sage-d:#3f7a4a; --ns-glow:#ffe7a3; --ns-rose:#f19aa8;
+  --navy:#3b2f2a; --navy-2:#7a4a32; --navy-3:#2a1f1b; --sky:#f2a77f; --sky-d:#b4552c; --sky-m:#fde0cf; --sky-l:#fff1e7;
+  --mint:#dcefd8; --mint-d:#3f7a4a; --lilac:#fbe3d3; --lilac-d:#a6532f; --blush:#fde2e2; --blush-d:#b0485a;
+  --bg:#fff7ef; --bg2:#fbefe3; --card:rgba(255,251,246,.95); --solid:#fffaf3; --ink:#3b2f2a; --muted:#7c675b; --line:#f0e0d0; --line-2:#e6cdb6;
+  --grad:linear-gradient(120deg,#fde0cf,#dcefd8,#ffe9b8); --grad-2:linear-gradient(120deg,#fbd0b7,#fde6d6,#fbd0b7); --press:0 4px 0 #f0c4aa;
+  --font:"Rubik",system-ui,sans-serif; --head:"Rubik",system-ui,sans-serif;
+}
+html[data-theme="dark"]{
+  --sk-paper:#2a211d; --sk-ink:#f8ece4; --sk-line:#4a3a31; --sk-soft:#33281f; --sk-accent:#ffb08a;
+  --ns-terra:#7a4630; --ns-terra-d:#ffb08a; --ns-sage:#2a4430; --ns-sage-d:#a8e0b0; --ns-glow:#8a6d23; --ns-rose:#ff9fb0;
+  --navy:#f8ece4; --navy-2:#ffcdb3; --sky:#ffb08a; --sky-d:#ffb08a; --sky-m:#4d3226; --sky-l:#35251d; --mint:#20372a; --mint-d:#a8e0b0;
+  --bg:#1c1613; --bg2:#221a16; --card:rgba(42,33,29,.95); --solid:#2a211d; --ink:#f8ece4; --muted:#c8b2a4; --line:#3f312a; --line-2:#52413a;
+  --grad-2:linear-gradient(120deg,#6b3f2c,#55331f,#6b3f2c); --press:0 4px 0 #120d0b;
+}
+body{ background:radial-gradient(900px 500px at 100% 0,#fde3d0 0,transparent 60%),radial-gradient(800px 600px at 0 100%,#e3f1dd 0,transparent 60%),#fff7ef!important }
+html[data-theme="dark"] body{ background:radial-gradient(900px 500px at 100% 0,#3a2419 0,transparent 60%),radial-gradient(800px 600px at 0 100%,#1c2c1f 0,transparent 60%),#1c1613!important }
+.bg .blobs,.bg .spark,.bg .floaty,.bg::after{ display:none!important }
+h1,.brand-txt b{ font-family:var(--sk-display)!important; font-weight:400!important; letter-spacing:.3px }
+h2,h3{ font-family:var(--sk-body)!important; font-weight:800!important }
+/* the top bar: logo, the menu in its exact middle, settings. Nothing moves */
+.topbar{ position:sticky!important; background:var(--sk-paper)!important; border-bottom:1.5px solid var(--sk-line)!important; box-shadow:none!important; backdrop-filter:none!important }
+.topbar .logo-wrap::after,.brand-txt b::after{ display:none!important }
+.top-actions .top-add{ display:none!important }
+.tab-pill{ display:none!important } .tab.on{ background:var(--sky-m)!important; color:var(--navy)!important; border-radius:18px }
+.tab .ico,.tab.on .ico{ transform:none!important; animation:none!important }
+@media (min-width:880px){
+  .topbar{ display:grid!important; grid-template-columns:1fr auto 1fr; align-items:center }
+  .brand{ justify-self:start; grid-column:1 } .topnav{ grid-column:2 } .top-actions{ justify-self:end; grid-column:3 }
+  .topnav{ background:none!important; border:0!important; gap:6px!important }
+  .tnav{ width:132px; height:48px; justify-content:center; border-radius:14px!important; background:transparent!important; box-shadow:none!important; animation:none!important; color:var(--muted)!important }
+  .tnav.on{ background:var(--sky-m)!important; color:var(--navy)!important }
+  .tnav:hover{ background:var(--sky-l)!important }
+  .fab:not([hidden]){ display:grid!important; place-items:center; bottom:28px!important; inset-inline-end:84px!important; left:auto; right:auto }
+}
+/* hero */
+.sk-hero{ background:var(--sk-paper); border:2px solid var(--sk-line); border-radius:30px; padding:22px!important; box-shadow:0 20px 34px -26px rgba(120,70,40,.5) }
+.sk-hero .hello-art,.sk-hero .hero-badge{ display:none!important }
+.ns-win{ opacity:.25; animation:ns-win 6s ease-in-out infinite } .ns-win.w2{ animation-delay:1s } .ns-win.w3{ animation-delay:2s }
+@keyframes ns-win{ 0%,10%{ opacity:.25 } 20%,80%{ opacity:1 } 90%,100%{ opacity:.25 } }
+.ns-smoke circle{ animation:ns-smoke 3s ease-out infinite } .ns-smoke circle:nth-child(2){ animation-delay:.6s } .ns-smoke circle:nth-child(3){ animation-delay:1.2s }
+@keyframes ns-smoke{ from{ opacity:0; transform:translateY(10px) } 40%{ opacity:.9 } to{ opacity:0; transform:translate(10px,-14px) } }
+.ns-tick{ stroke-dasharray:14; stroke-dashoffset:14; animation:ns-tick 6s ease infinite } .ns-tick.t2{ animation-delay:.8s } .ns-tick.t3{ animation-delay:1.6s }
+@keyframes ns-tick{ 0%,15%{ stroke-dashoffset:14 } 25%,85%{ stroke-dashoffset:0 } 95%,100%{ stroke-dashoffset:14 } }
+.ns-heart{ transform-origin:190px 70px; animation:ns-heart 1.6s ease-in-out infinite } @keyframes ns-heart{ 50%{ transform:scale(1.18) } }
+.ns-cart{ animation:ns-cart 6s ease-in-out infinite } @keyframes ns-cart{ 0%,100%{ transform:translateX(0) } 50%{ transform:translateX(26px) } }
+.ns-plant{ transform-origin:75px 120px; animation:ns-plant 4s ease-in-out infinite } @keyframes ns-plant{ 50%{ transform:rotate(-6deg) } }
+/* cards: soft cushions with a stitched edge */
+.card,.stat,.feat{ background:var(--card)!important; border:2px solid var(--line)!important; border-radius:26px!important; box-shadow:0 14px 26px -22px rgba(120,70,40,.45), inset 0 0 0 5px var(--sk-paper), inset 0 0 0 6.5px color-mix(in srgb,var(--line-2) 70%,transparent)!important }
+.btn.primary,.fab{ background:var(--ns-terra)!important; color:#5a2412!important; border:2px solid color-mix(in srgb,var(--ns-terra-d) 40%,transparent)!important; box-shadow:0 3px 0 color-mix(in srgb,var(--ns-terra-d) 35%,transparent)!important; animation:none!important }
+html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .fab{ color:#ffe7dc!important }
+.btn,.chip,.i-btn{ border-radius:16px!important } .btn:hover,.chip:hover,.feat:hover,.task:hover{ transform:none!important }
+.task,.item{ border-radius:18px!important }
+
+/* ---------- fonts: soft and round (Varela Round for titles, Rubik for text) ---------- */
+:root{ --sk-display:"Varela Round","Rubik",system-ui,sans-serif; --sk-body:"Rubik",system-ui,sans-serif; --gr-mono:"Rubik",system-ui,sans-serif; --lk-mono:"Rubik",system-ui,sans-serif;
+  --font:"Rubik",system-ui,sans-serif; --font-display:"Varela Round","Rubik",sans-serif; --font-ui:"Rubik",system-ui,sans-serif; --font-body:"Rubik",system-ui,sans-serif }
+body,button,input,select,textarea{ font-family:"Rubik",system-ui,sans-serif }
+h1,h2,h3,.brand,.brand span,.brand b,.brand-txt b,.brand-text b,.hero-title,.sk-scene text{ font-family:"Varela Round","Rubik",system-ui,sans-serif!important; font-weight:400!important; letter-spacing:0!important; font-style:normal!important }
+
+/* ---------- shared pieces of this design layer ---------- */
+.sk-scene{ position:relative; height:190px; margin:18px auto 4px; max-width:520px; pointer-events:none }
+.sk-scene svg{ width:100%; height:100%; display:block; overflow:visible }
+.sk-scene text{ font-family:var(--sk-display) }
+/* the top bar stays put: no hover jumps or sliding pieces in it */
+.sk-calm,.sk-calm *{ transition-property:background-color,color,border-color!important; transition-duration:.2s!important; animation:none!important }
+.sk-calm a:hover,.sk-calm button:hover{ transform:none!important }
+/* the settings menu */
+.sk-cfgw{ position:relative; display:inline-flex; flex:none }
+.sk-cfg{ display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 14px; border-radius:14px; border:1.5px solid var(--sk-line); background:var(--sk-paper); color:var(--sk-ink); font:600 .92rem var(--sk-body); cursor:pointer }
+.sk-cfg:hover{ background:var(--sk-soft) }
+.sk-cfg:focus-visible{ outline:3px solid var(--sk-accent); outline-offset:2px }
+@media (max-width:640px){ .sk-cfg-t{ display:none } .sk-cfg{ width:42px; padding:0; justify-content:center } }
+.sk-panel{ position:absolute; top:calc(100% + 8px); inset-inline-end:0; z-index:1000; min-width:220px; padding:8px; border-radius:18px; background:var(--sk-paper); border:1.5px solid var(--sk-line); box-shadow:0 22px 40px -18px rgba(40,30,60,.35) }
+.sk-panel[hidden]{ display:none }
+.sk-row{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:8px 10px; border-radius:12px; color:var(--sk-ink); font:600 .92rem var(--sk-body) }
+.sk-row:hover{ background:var(--sk-soft) }
+.sk-row > :not(.sk-l){ flex:none; transform:none!important }
+.sk-bgfx{ position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden }
+.sk-bgfx i{ position:absolute; font-style:normal; font-size:24px; opacity:.2; animation:sk-drift 46s linear infinite }
+.sk-bgfx i:nth-child(1){ top:16%; animation-delay:-6s } .sk-bgfx i:nth-child(2){ top:48%; animation-duration:58s; animation-delay:-30s; font-size:18px } .sk-bgfx i:nth-child(3){ top:78%; animation-duration:52s; animation-delay:-18s } .sk-bgfx i:nth-child(4){ top:32%; animation-duration:64s; animation-delay:-44s; font-size:16px }
+@keyframes sk-drift{ from{ left:104%; transform:translateY(0) rotate(0) } 50%{ transform:translateY(-40px) rotate(14deg) } to{ left:-6%; transform:translateY(0) rotate(0) } }
+@media (prefers-reduced-motion:reduce){ .sk-scene *,.sk-bgfx i{ animation:none!important } }
+html.nk-still .sk-scene *,html.nk-still .sk-bgfx i{ animation:none!important }
