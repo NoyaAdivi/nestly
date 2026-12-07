@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.he.md"><img src="docs/readme/lang-he.svg" height="44" alt="לגרסה בעברית"></a></p>
 
-<p align="center" id="sk-design"><b>🎨 <a href="theme.css">Its own design</a>:</b> a cozy home: warm terracotta, sage and cream, a little house whose windows light up, chimney smoke and a family list that ticks itself off.<br>The top bar keeps one quiet <b>⚙️ Settings</b> menu (language, dark mode) and never shifts.</p>
+<p align="center" id="sk-design"><b>🎨 <a href="theme.css">Its own design</a>:</b> a cozy home: warm terracotta, sage and cream, a little house whose windows light up, chimney smoke and a family list that ticks itself off.<br>The top bar keeps its plain language and dark mode buttons and never shifts.</p>
 
 <p align="center">
   <a href="https://noyaadivi.github.io/nestly/"><img src="https://img.shields.io/badge/Open_live_site-D4EBFB?style=for-the-badge&logo=googlechrome&logoColor=1B2D5C" alt="Open live site"></a>
