@@ -90,3 +90,18 @@ h1,h2,h3,.brand,.brand span,.brand b,.brand-txt b,.brand-text b,.hero-title,.sk-
 @keyframes sk-drift{ from{ left:104%; transform:translateY(0) rotate(0) } 50%{ transform:translateY(-40px) rotate(14deg) } to{ left:-6%; transform:translateY(0) rotate(0) } }
 @media (prefers-reduced-motion:reduce){ .sk-scene *,.sk-bgfx i{ animation:none!important } }
 html.nk-still .sk-scene *,html.nk-still .sk-bgfx i{ animation:none!important }
+
+/* ---------- the welcome screen menu: in the middle of the top bar, and it never moves ---------- */
+.nest-onb{ display:flex; align-items:center; justify-content:center; gap:4px }
+.nest-onb[hidden]{ display:none!important }
+.nest-onb .sk-ni{ display:inline-flex; align-items:center; gap:7px; padding:9px 15px; border:0; border-radius:13px; background:transparent; text-decoration:none; color:var(--sk-ink); font:600 .95rem var(--sk-body,"Rubik",system-ui,sans-serif); white-space:nowrap; cursor:pointer; transition:background-color .2s ease,color .2s ease; transform:none!important }
+.nest-onb .sk-ni:hover{ background:var(--sk-soft) }
+.nest-onb .sk-ni:focus-visible{ outline:3px solid var(--sk-accent); outline-offset:2px }
+@media (min-width:880px){ .nest-onb{ grid-column:2 } }
+@media (max-width:879px){
+  .topbar{ flex-wrap:wrap!important; row-gap:8px }
+  .nest-onb{ order:9; flex:1 0 100%; justify-content:space-around; gap:2px }
+  .nest-onb .sk-ni{ padding:7px 8px; font-size:.85rem }
+  .nest-onb .sk-ni span{ display:none }
+}
+.features,.steps,#faq{ scroll-margin-top:100px }

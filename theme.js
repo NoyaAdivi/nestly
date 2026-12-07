@@ -63,3 +63,40 @@
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
+
+/* a menu for the welcome screen too, in the middle of the top bar, so the site always has one */
+(function () {
+  const ITEMS = [
+    { act: 'create', ic: '🏡', he: 'פתיחת בית', en: 'New home' },
+    { to: '.features', ic: '✨', he: 'מה יש', en: 'Features' },
+    { to: '.steps', ic: '🚀', he: 'איך מתחילים', en: 'Get started' },
+    { to: '#faq', ic: '❓', he: 'שאלות נפוצות', en: 'FAQ' }
+  ];
+  const EN = () => (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  let nav, top;
+  function label() {
+    if (!nav) return;
+    nav.setAttribute('aria-label', EN() ? 'Main navigation' : 'ניווט ראשי');
+    nav.querySelectorAll('.sk-ni').forEach((a, k) => { a.querySelector('b').textContent = EN() ? ITEMS[k].en : ITEMS[k].he; });
+  }
+  const sync = () => { if (nav && top) nav.hidden = !top.hidden; };
+  function build() {
+    top = document.getElementById('topnav');
+    if (!top || document.querySelector('.nest-onb')) return;
+    nav = document.createElement('div');
+    nav.className = 'sk-nav nest-onb'; nav.setAttribute('role', 'navigation');
+    nav.innerHTML = ITEMS.map(i => i.act
+      ? `<button type="button" class="sk-ni" data-act="${i.act}"><span aria-hidden="true">${i.ic}</span><b></b></button>`
+      : `<a class="sk-ni" href="${i.to.startsWith('#') ? i.to : '#'}" data-to="${i.to}"><span aria-hidden="true">${i.ic}</span><b></b></a>`).join('');
+    top.after(nav);
+    nav.addEventListener('click', e => {
+      const a = e.target.closest('a[data-to]'); if (!a) return;
+      const el = document.querySelector(a.dataset.to); if (!el) return;
+      e.preventDefault(); el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+    label(); sync();
+    new MutationObserver(sync).observe(top, { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', build) : build();
+})();
