@@ -15,10 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NoyaAdivi/nestly/deployments"><img src="https://img.shields.io/badge/GitHub_Pages-live-DCF5EC?labelColor=22745A&logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
-  <a href="https://github.com/NoyaAdivi/nestly/commits/main"><img src="https://img.shields.io/github/last-commit/NoyaAdivi/nestly?color=D4EBFB&labelColor=1B2D5C" alt="עדכון אחרון"></a>
-  <a href="https://github.com/NoyaAdivi/nestly/search?l=javascript"><img src="https://img.shields.io/github/languages/top/NoyaAdivi/nestly?color=EFEBFD&labelColor=5A4FC0" alt="שפה עיקרית"></a>
-  <a href="https://github.com/NoyaAdivi/nestly"><img src="https://img.shields.io/github/repo-size/NoyaAdivi/nestly?color=FDE8EC&labelColor=B2465E" alt="גודל הריפו"></a>
+  <a href="https://github.com/NoyaAdivi/nestly/deployments"><img src="https://img.shields.io/badge/GitHub_Pages-live-DCF5EC?labelColor=9A4A2A&logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
+  <a href="https://github.com/NoyaAdivi/nestly/commits/main"><img src="https://img.shields.io/github/last-commit/NoyaAdivi/nestly?color=F9DCC8&labelColor=9A4A2A" alt="עדכון אחרון"></a>
+  <a href="https://github.com/NoyaAdivi/nestly/search?l=javascript"><img src="https://img.shields.io/github/languages/top/NoyaAdivi/nestly?color=F9DCC8&labelColor=9A4A2A" alt="שפה עיקרית"></a>
+  <a href="https://github.com/NoyaAdivi/nestly"><img src="https://img.shields.io/github/repo-size/NoyaAdivi/nestly?color=F9DCC8&labelColor=9A4A2A" alt="גודל הריפו"></a>
 </p>
 
 <h3 align="center">הבית, ביחד. 🏡</h3>
@@ -129,13 +129,13 @@ flowchart RL
   C --> D[(🐘 Postgres<br/>RLS פעיל, בלי מדיניות)]
   D --> E{{🔄 nestly_pull<br/>כל 5 שניות}}
   E --> F([👨‍👩‍👧 כל הטלפונים<br/>בבית])
-  style A fill:#D4EBFB,stroke:#3A8FD0,color:#1B2D5C
-  style B fill:#EFEBFD,stroke:#6F63D0,color:#1B2D5C
+  style A fill:#F9DCC8,stroke:#C0603A,color:#3B2F2A
+  style B fill:#FFF3D6,stroke:#C0603A,color:#3B2F2A
   style W fill:#FDE8EC,stroke:#C9566E,color:#5C1F33
-  style C fill:#DCF5EC,stroke:#2F8F6F,color:#1F4D38
-  style D fill:#D4EBFB,stroke:#1B2D5C,color:#1B2D5C
-  style E fill:#DCF5EC,stroke:#2F8F6F,color:#1F4D38
-  style F fill:#EFEBFD,stroke:#6F63D0,color:#1B2D5C
+  style C fill:#E6F2E2,stroke:#3F7A4A,color:#1F4D38
+  style D fill:#F9DCC8,stroke:#3B2F2A,color:#3B2F2A
+  style E fill:#E6F2E2,stroke:#3F7A4A,color:#1F4D38
+  style F fill:#FFF3D6,stroke:#C0603A,color:#3B2F2A
 ```
 
 <div dir="rtl">

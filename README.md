@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NoyaAdivi/nestly/deployments"><img src="https://img.shields.io/badge/GitHub_Pages-live-DCF5EC?labelColor=22745A&logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
-  <a href="https://github.com/NoyaAdivi/nestly/commits/main"><img src="https://img.shields.io/github/last-commit/NoyaAdivi/nestly?color=D4EBFB&labelColor=1B2D5C" alt="Last commit"></a>
-  <a href="https://github.com/NoyaAdivi/nestly/search?l=javascript"><img src="https://img.shields.io/github/languages/top/NoyaAdivi/nestly?color=EFEBFD&labelColor=5A4FC0" alt="Top language"></a>
-  <a href="https://github.com/NoyaAdivi/nestly"><img src="https://img.shields.io/github/repo-size/NoyaAdivi/nestly?color=FDE8EC&labelColor=B2465E" alt="Repo size"></a>
+  <a href="https://github.com/NoyaAdivi/nestly/deployments"><img src="https://img.shields.io/badge/GitHub_Pages-live-DCF5EC?labelColor=9A4A2A&logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
+  <a href="https://github.com/NoyaAdivi/nestly/commits/main"><img src="https://img.shields.io/github/last-commit/NoyaAdivi/nestly?color=F9DCC8&labelColor=9A4A2A" alt="Last commit"></a>
+  <a href="https://github.com/NoyaAdivi/nestly/search?l=javascript"><img src="https://img.shields.io/github/languages/top/NoyaAdivi/nestly?color=F9DCC8&labelColor=9A4A2A" alt="Top language"></a>
+  <a href="https://github.com/NoyaAdivi/nestly"><img src="https://img.shields.io/github/repo-size/NoyaAdivi/nestly?color=F9DCC8&labelColor=9A4A2A" alt="Repo size"></a>
 </p>
 
 <h3 align="center">Home, together. 🏡</h3>
@@ -125,13 +125,13 @@ flowchart LR
   C --> D[(🐘 Postgres<br/>RLS on, no policies)]
   D --> E{{🔄 nestly_pull<br/>every 5 seconds}}
   E --> F([👨‍👩‍👧 Every phone<br/>in the household])
-  style A fill:#D4EBFB,stroke:#3A8FD0,color:#1B2D5C
-  style B fill:#EFEBFD,stroke:#6F63D0,color:#1B2D5C
+  style A fill:#F9DCC8,stroke:#C0603A,color:#3B2F2A
+  style B fill:#FFF3D6,stroke:#C0603A,color:#3B2F2A
   style W fill:#FDE8EC,stroke:#C9566E,color:#5C1F33
-  style C fill:#DCF5EC,stroke:#2F8F6F,color:#1F4D38
-  style D fill:#D4EBFB,stroke:#1B2D5C,color:#1B2D5C
-  style E fill:#DCF5EC,stroke:#2F8F6F,color:#1F4D38
-  style F fill:#EFEBFD,stroke:#6F63D0,color:#1B2D5C
+  style C fill:#E6F2E2,stroke:#3F7A4A,color:#1F4D38
+  style D fill:#F9DCC8,stroke:#3B2F2A,color:#3B2F2A
+  style E fill:#E6F2E2,stroke:#3F7A4A,color:#1F4D38
+  style F fill:#FFF3D6,stroke:#C0603A,color:#3B2F2A
 ```
 
 <p align="center"><sub>Every change is saved on the device first, so nothing is lost offline. Conflicts resolve by last write wins. Logic: <a href="app.js">app.js</a> · Server side: <a href="supabase.sql">supabase.sql</a></sub></p>

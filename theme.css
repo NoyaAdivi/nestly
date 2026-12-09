@@ -114,3 +114,8 @@ html[data-theme="dark"] body .nk-tab{background:#FFD8C6!important;color:#3A3345!
 .na-chip[aria-pressed=true]{background:#FFD8C6!important;color:#3A3345!important;border-color:transparent!important;box-shadow:0 6px 16px rgba(58,51,69,.12)!important}
 html:not([data-theme="dark"]) #faq div.na-head span.na-eye{color:rgb(172,81,42)!important}
 html:not([data-theme="dark"]) button.na-q span.na-t span.na-tag{color:rgb(49,106,161)!important}
+
+/* polish 2 */
+html:not([data-theme="dark"]) .na-eye,html:not([data-theme="dark"]) .na-tag{color:#9A4A2A!important}
+.to-top,.na-top{background:#F9DCC8!important;color:#9A4A2A!important;border-color:transparent!important}
+html:not([data-theme="dark"]) .nb-links a.on{color:rgb(161,80,49)!important}
