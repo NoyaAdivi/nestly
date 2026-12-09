@@ -107,5 +107,10 @@ html.nk-still .sk-scene *,html.nk-still .sk-bgfx i{ animation:none!important }
 .features,.steps,#faq{ scroll-margin-top:100px }
 
 /* accessibility button: soft pastel in this site's own colors */
-.nk-tab{background:linear-gradient(135deg,#FFD8C6,#FFEDBE)!important;color:#3A3345!important;border-color:#fff!important;box-shadow:0 10px 24px rgba(58,51,69,.16)!important}
-html[data-theme="dark"] body .nk-tab{background:linear-gradient(135deg,#FFD8C6,#FFEDBE)!important;color:#3A3345!important;border-color:rgba(255,255,255,.55)!important;filter:brightness(.9)}
+.nk-tab{background:#FFD8C6!important;color:#3A3345!important;border-color:#fff!important;box-shadow:0 10px 24px rgba(58,51,69,.16)!important}
+html[data-theme="dark"] body .nk-tab{background:#FFD8C6!important;color:#3A3345!important;border-color:rgba(255,255,255,.55)!important;filter:brightness(.9)}
+
+/* polish: soft single-color buttons and readable text */
+.na-chip[aria-pressed=true]{background:#FFD8C6!important;color:#3A3345!important;border-color:transparent!important;box-shadow:0 6px 16px rgba(58,51,69,.12)!important}
+html:not([data-theme="dark"]) #faq div.na-head span.na-eye{color:rgb(172,81,42)!important}
+html:not([data-theme="dark"]) button.na-q span.na-t span.na-tag{color:rgb(49,106,161)!important}
