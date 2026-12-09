@@ -6,7 +6,7 @@
 
 <p align="center"><a href="README.md"><img src="docs/readme/lang-en.svg" height="44" alt="Read in English"></a></p>
 
-<p align="center" id="sk-design"><b>🎨 <a href="theme.css">עיצוב משלו</a>:</b> בית חמים: טרקוטה, מרווה ושמנת, בית קטן שהחלונות שלו נדלקים, עשן מהארובה ורשימה משפחתית שמסמנת את עצמה.<br>בסרגל העליון יש כפתורים פשוטים לשפה ולמצב כהה, והוא לא זז.</p>
+<p align="center" id="sk-design"><b>🎨 <a href="theme.css">עיצוב משלו</a>:</b> בית חמים: טרקוטה, מרווה ושמנת, בית קטן שהחלונות שלו נדלקים, עשן מהארובה ורשימה משפחתית שמסמנת את עצמה.<br>בסרגל העליון יש כפתורים פשוטים לשפה ולמצב כהה, והוא לא זז. גם כפתור הנגישות שאפשר להזיז צבוע באותם פסטלים רכים של האתר.</p>
 
 <p align="center">
   <a href="https://noyaadivi.github.io/nestly/"><img src="https://img.shields.io/badge/%D7%9C%D7%90%D7%AA%D7%A8_%D7%94%D7%97%D7%99-D4EBFB?style=for-the-badge&logo=googlechrome&logoColor=1B2D5C" alt="לאתר החי"></a>
