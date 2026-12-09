@@ -43,7 +43,7 @@
 </p>
 
 <p align="center">
-  <a href="https://noyaadivi.github.io/nestly/"><img src="docs/social/screenshot.png" width="100%" alt="מסכי הבית, רשימת הקניות והמשימות של Nestly, במצב בהיר וכהה"></a>
+  <a href="https://noyaadivi.github.io/nestly/"><img src="docs/social/screenshot-he.png" width="100%" alt="מסכי הבית, רשימת הקניות והמשימות של Nestly, במצב בהיר וכהה"></a>
 </p>
 
 <a name="what"></a>

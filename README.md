@@ -41,7 +41,7 @@
 </p>
 
 <p align="center">
-  <a href="https://noyaadivi.github.io/nestly/"><img src="docs/social/screenshot.png" width="100%" alt="Nestly home, shopping list and chores screens, in light and dark mode"></a>
+  <a href="https://noyaadivi.github.io/nestly/"><img src="docs/social/screenshot-en.png" width="100%" alt="Nestly home, shopping list and chores screens, in light and dark mode"></a>
 </p>
 
 <a name="what"></a>
