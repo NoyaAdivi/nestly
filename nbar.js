@@ -121,9 +121,10 @@ window.__NF={"repo": "https://github.com/NoyaAdivi/nestly"};
   }
   function render(host) {
     var bar = d.querySelector('.nbar .nb-brand');
-    var logo = NF.logo || (bar && bar.querySelector('img') ? bar.querySelector('img').getAttribute('src') : 'logo.svg');
+    var bi = bar && bar.querySelector('img');
+    var logo = NF.logo || (bi ? bi.getAttribute('src') : (d.querySelector('link[rel~="icon"]') || {}).href || 'logo.svg');
     var name = NF.name || (bar ? bar.textContent.trim() : d.title.split(/[·|]/)[0].trim());
-    NF.name = name;
+    if (bar) { NF.name = name; NF.logo = logo; }
     var f = host.querySelector('.nfoot') || d.createElement('div');
     f.className = 'nfoot';
     f.innerHTML = '<div class="nf-in"><div class="nf-a"><a class="nf-brand" href="#top" aria-label="' + L('חזרה לראש העמוד', 'Back to top') + '"><img src="' + logo + '" alt="" width="26" height="26"><span>' + name + '</span></a>' +
@@ -144,6 +145,7 @@ window.__NF={"repo": "https://github.com/NoyaAdivi/nestly"};
     });
     new MutationObserver(function () { render(host); }).observe(d.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
     new MutationObserver(function () { if (!host.querySelector('.nfoot')) render(host); }).observe(host, { childList: true });
+    if (!NF.logo) { setTimeout(function () { render(host); }, 60); addEventListener('load', function () { render(host); }); }
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();
