@@ -152,7 +152,7 @@ function stashState(st) { if (!st?.code || st.list) return; try { localStorage.s
 function readHome(c) { try { return JSON.parse(localStorage.getItem(hKey(c))); } catch { return null; } }
 function homes() { // all homes saved on this device, active first
   if (!LISTMODE && S.code) setCodes([S.code, ...homeCodes()]);
-  return homeCodes().map(c => { const st = c === S.code ? S : readHome(c); if (!st) return null; const m = st.records?.meta; return { code: c, name: (m && !m.deleted && m.data?.name) || 'הבית שלנו', active: c === S.code, n: Object.values(st.records || {}).filter(r => !r.deleted && r.kind === 'member').length }; }).filter(Boolean);
+  return homeCodes().map(c => { const st = c === S.code ? S : readHome(c); if (!st) return null; const m = st.records?.meta; return { code: c, name: (m && !m.deleted && m.data?.name) || 'הבית שלנו', active: c === S.code, pending: !!st.pending, n: Object.values(st.records || {}).filter(r => !r.deleted && r.kind === 'member').length }; }).filter(Boolean);
 }
 function useState(st) { // make st the active home
   if (S.code && S.code !== st.code) stashState(S);
@@ -169,7 +169,7 @@ function switchHome(code) {
 function homesSheet() {
   const hs = homes();
   sheet(`<h2 id="sheet-title">🏘️ הבתים שלי</h2><p class="muted" style="margin-top:-6px">אפשר לנהל כמה בתים מאותו מכשיר: הבית של ההורים, דירת שותפים, הבית של סבתא... לחיצה על בית עוברת אליו.</p>
-    <div class="settings">${hs.map(h => `<button class="set-row" data-act="home-switch" data-id="${h.code}" ${h.active ? 'aria-current="true"' : ''}><span class="e">${h.active ? '🏡' : '🏠'}</span><span><b>${esc(h.name)}</b><small>${h.active ? 'הבית הפעיל עכשיו · ' : ''}👪 ${h.n} בני בית${CLOUD ? ` · קוד <span dir="ltr">${fmtCode(h.code)}</span>` : ''}</small></span><span aria-hidden="true">${h.active ? '✓' : '←'}</span></button>`).join('')}
+    <div class="settings">${hs.map(h => `<button class="set-row" data-act="home-switch" data-id="${h.code}" ${h.active ? 'aria-current="true"' : ''}><span class="e">${h.active ? '🏡' : '🏠'}</span><span><b>${esc(h.name)}</b><small>${h.active ? 'הבית הפעיל עכשיו · ' : ''}👪 ${h.n} בני בית${CLOUD && !h.pending ? ` · קוד <span dir="ltr">${fmtCode(h.code)}</span>` : ''}</small></span><span aria-hidden="true">${h.active ? '✓' : '←'}</span></button>`).join('')}
     <button class="set-row" data-act="create"><span class="e">✨</span><span><b>פתיחת בית נוסף</b><small>בית חדש עם משימות ורשימת קניות משלו</small></span><span aria-hidden="true">←</span></button>
     ${CLOUD ? '<button class="set-row" data-act="join"><span class="e">🔑</span><span><b>הצטרפות לבית נוסף בקוד</b><small>קיבלת קוד מבית אחר? מכאן נכנסים</small></span><span aria-hidden="true">←</span></button>' : ''}</div>`);
 }
@@ -185,7 +185,7 @@ const put = (kind, data) => write([[kind, data]]);
 const del = id => write([['del', id]]);
 
 /* ---------- cloud sync (Supabase RPC) ---------- */
-let syncing = false, syncTimer = 0;
+let syncing = false, syncTimer = 0, retryAt = 0;
 async function rpc(fn, body) {
   const base = CFG.supabaseUrl.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
   const r = await fetch(`${base}/rest/v1/rpc/${fn}`, {
@@ -202,11 +202,22 @@ function setSync(state) {
   el.className = 'sync ' + map[state][0]; el.lastElementChild.textContent = map[state][1];
 }
 function scheduleSync(ms = 350) { clearTimeout(syncTimer); syncTimer = setTimeout(sync, ms); }
+// a home that was opened while the server was down gets its online copy here
+async function openOnline(st) {
+  let code = st.code, ok = false;
+  for (let i = 0; i < 4 && !ok; i++) { ok = await rpc('nestly_create', { p_code: code, p_name: st.pending }); if (!ok) code = makeCode(); }
+  if (!ok) throw new Error('code');
+  const old = st.code; delete st.pending;
+  if (code !== old) { st.code = code; setCodes(homeCodes().map(c => c === old ? code : c)); try { localStorage.removeItem(hKey(old)); } catch { } }
+  if (st === S) { save(); refresh(); toast('☁️ הבית מחובר! עכשיו אפשר להזמין את בני הבית'); } else stashState(st);
+}
 async function sync() {
   if (!CLOUD || !S.code) { setSync('local'); return; }
   if (syncing) { scheduleSync(800); return; }
+  if (S.pending && Date.now() < retryAt) { setSync('err'); return; }
   syncing = true; setSync('busy'); const st = S;
   try {
+    if (st.pending) await openOnline(st);
     const out = Object.values(st.outbox);
     if (out.length) {
       const snap = out.map(r => JSON.stringify(r));
@@ -228,7 +239,7 @@ async function sync() {
       }
     }
     if (st === S) { save(); if (changed) refresh(); } else stashState(st); setSync('ok');
-  } catch (e) { console.warn('sync', e); setSync('err'); }
+  } catch (e) { if (st.pending) retryAt = Date.now() + 30000; else console.warn('sync', e); setSync('err'); }
   finally { syncing = false; }
 }
 setInterval(() => { if (document.visibilityState === 'visible') sync(); }, 5000);
@@ -749,11 +760,12 @@ function roomEditSheet(id) {
 const listLink = t => `${location.origin}${location.pathname}?list=${t}`;
 async function listLinkSheet() {
   if (!CLOUD) return sheet(`<h2 id="sheet-title">🔗 קישור לרשימה בלבד</h2><div class="note">🔒 כדי לשתף קישור צריך שהבית יהיה מחובר לענן (Supabase). במצב מקומי אפשר לשלוח את הרשימה כטקסט.</div><div class="actions"><button type="button" class="btn primary" data-act="share-list">↩️ חזרה</button></div>`);
+  if (S.pending) return toast('☁️ השרת לא זמין כרגע. אפשר יהיה לשתף קישור כשהחיבור יחזור');
   let t = S.shareToken;
   if (!t) {
     sheet(`<h2 id="sheet-title">🔗 יוצרים קישור...</h2><div class="progress"><i style="--w:60%"></i></div>`);
     try { for (let i = 0; i < 3 && !t; i++) { const c = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join(''); if (await rpc('nestly_share_create', { p_code: S.code, p_token: c })) t = c; } }
-    catch (x) { console.warn(x); return sheet(`<h2 id="sheet-title">😕 צריך עדכון קטן ב־Supabase</h2><p>כדי שקישור לרשימה בלבד יעבוד, צריך להריץ פעם אחת את החלק החדש בסוף הקובץ <b>supabase.sql</b> (ב־Supabase ← SQL Editor ← Run).</p><div class="actions"><a class="btn primary" href="https://github.com/NoyaAdivi/nestly/blob/main/supabase.sql" target="_blank" rel="noopener">📄 לקובץ ב־GitHub</a><button type="button" class="btn ghost" data-act="share-list">↩️ חזרה</button></div>`); }
+    catch (x) { console.warn(x); if (x instanceof TypeError) { closeSheet(); return toast('😕 אין חיבור לשרת כרגע. נסו שוב עוד רגע'); } return sheet(`<h2 id="sheet-title">😕 צריך עדכון קטן ב־Supabase</h2><p>כדי שקישור לרשימה בלבד יעבוד, צריך להריץ פעם אחת את החלק החדש בסוף הקובץ <b>supabase.sql</b> (ב־Supabase ← SQL Editor ← Run).</p><div class="actions"><a class="btn primary" href="https://github.com/NoyaAdivi/nestly/blob/main/supabase.sql" target="_blank" rel="noopener">📄 לקובץ ב־GitHub</a><button type="button" class="btn ghost" data-act="share-list">↩️ חזרה</button></div>`); }
     if (!t) return toast('😕 לא הצלחתי ליצור קישור, כדאי לנסות שוב');
     S.shareToken = t; save();
   }
@@ -992,7 +1004,8 @@ familyView.body = () => {
   const ms = members(), wp = weekPoints(), done = {};
   logs().forEach(l => done[l.memberId] = (done[l.memberId] || 0) + 1);
   return `<div class="page-h"><h1>👨‍👩‍👧 ${esc(homeName())}</h1><div class="page-h-btns"><button class="btn soft" data-act="homes" style="min-height:42px;padding:0 14px">🏘️ ${homes().length > 1 ? `הבתים שלי (${homes().length})` : 'בית נוסף'}</button><button class="btn soft" data-act="rename" style="min-height:42px;padding:0 14px">✏️ שינוי שם</button></div></div>
-  ${CLOUD ? `<section class="card code-box"><h2>💌 מזמינים את בני הבית</h2><p style="margin:6px 0 0">שולחים קישור או קוד, וכל אחד מצטרף מהטלפון שלו</p>
+  ${CLOUD && S.pending ? `<section class="card"><h2>💌 הזמנת בני הבית</h2><div class="note">☁️ השרת לא זמין כרגע, אז הבית שמור במכשיר הזה. ברגע שהחיבור יחזור יופיעו כאן הקוד והקישור להזמנה, וכל מה שהוספת יעלה לבד.</div></section>`
+    : CLOUD ? `<section class="card code-box"><h2>💌 מזמינים את בני הבית</h2><p style="margin:6px 0 0">שולחים קישור או קוד, וכל אחד מצטרף מהטלפון שלו</p>
     <div class="code" aria-label="קוד הבית: ${S.code.split('').join(' ')}">${fmtCode(S.code)}</div>
     <div class="code-actions"><button class="btn" data-act="copy-code">📋 העתקת קוד</button><button class="btn" data-act="copy-link">🔗 העתקת קישור</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(EN() ? `🏡 Come join our home "${homeName()}" on Nestly! Shared chores and shopping list\n${joinLink()}\nCode: ${fmtCode(S.code)}` : `🏡 בואו להצטרף לבית "${homeName()}" ב-Nestly! משימות ורשימת קניות משותפת\n${joinLink()}\nקוד: ${fmtCode(S.code)}`)}" target="_blank" rel="noopener">💬 וואטסאפ</a></div>
     <div class="qr" id="qr" aria-label="קוד QR להצטרפות" role="img" hidden></div></section>`
@@ -1105,16 +1118,16 @@ function createSheet() {
       e.preventDefault(); const f = e.target, home = f.home.value.trim(), name = f.name.value.trim(), err = $('#err', b);
       if (!home || !name) { err.textContent = 'צריך למלא את שם הבית ואת השם שלך 🙂'; return; }
       const btn = $('button.primary', f); btn.disabled = true; btn.textContent = '⏳ רגע...';
-      let code = makeCode();
+      let code = makeCode(), pending = false;
       try {
         if (CLOUD) { let ok = false; for (let i = 0; i < 4 && !ok; i++) { ok = await rpc('nestly_create', { p_code: code, p_name: home }); if (!ok) code = makeCode(); } if (!ok) throw new Error('code'); }
-      } catch (x) { console.warn(x); err.textContent = '😕 אין חיבור לשרת כרגע. נסו שוב עוד רגע'; btn.disabled = false; btn.textContent = '🏡 יצירת הבית'; return; }
-      useState({ code, records: {}, outbox: {}, cursor: null });
+      } catch (x) { console.warn(x); pending = true; } // no server right now: start on this device, sync() opens it online later
+      useState({ code, records: {}, outbox: {}, cursor: null, ...(pending ? { pending: home } : {}) });
       const mid = uid(); S.meId = mid;
       const list = [['meta', { id: 'meta', name: home }], ['member', { id: mid, name, emoji: emo, color: 'lav', created: Date.now() }]];
       if (f.starter.checked) STARTER.forEach(i => list.push(['task', tplTask(i)]));
       write(list); closeSheet(); history.replaceState(null, '', location.pathname + '#home'); start();
-      setTimeout(() => { confetti(innerWidth / 2, innerHeight / 3, 150); toast(`🏡 הבית "${esc(home)}" מוכן!${CLOUD ? ' עכשיו מזמינים את בני הבית' : ''}`); }, 300);
+      setTimeout(() => { confetti(innerWidth / 2, innerHeight / 3, 150); toast(pending ? '🏡 הבית מוכן במכשיר הזה. נחבר אותו לשאר בני הבית כשהשרת יחזור' : `🏡 הבית "${esc(home)}" מוכן!${CLOUD ? ' עכשיו מזמינים את בני הבית' : ''}`); }, 300);
     };
   });
 }
