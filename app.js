@@ -892,7 +892,7 @@ async function prepImage(src) {
 }
 async function ocr(canvases) {
   await loadScript(CDN.ocr);
-  const w = await Tesseract.createWorker(['heb', 'eng'], 1, { logger: m => { if (m.status === 'recognizing text') setProg(.3 + m.progress * .7, '✍️ מזהים את הכתב...'); else setProg(.15, '⬇️ טוענים את כלי הזיהוי...'); } });
+  const w = await new Promise((ok, no) => { Tesseract.createWorker(['heb', 'eng'], 1, { errorHandler: no, logger: m => { if (m.status === 'recognizing text') setProg(.3 + m.progress * .7, '✍️ מזהים את הכתב...'); else setProg(.15, '⬇️ טוענים את כלי הזיהוי...'); } }).then(ok, no); });
   let text = ''; for (const c of canvases) text += '\n' + (await w.recognize(c)).data.text;
   await w.terminate(); return text;
 }
@@ -1108,7 +1108,7 @@ function createSheet() {
       let code = makeCode();
       try {
         if (CLOUD) { let ok = false; for (let i = 0; i < 4 && !ok; i++) { ok = await rpc('nestly_create', { p_code: code, p_name: home }); if (!ok) code = makeCode(); } if (!ok) throw new Error('code'); }
-      } catch (x) { console.warn(x); err.textContent = '😕 לא הצלחנו להתחבר לשרת. כדאי לבדוק אינטרנט ואת הגדרות Supabase ב-config.js'; btn.disabled = false; btn.textContent = '🏡 יצירת הבית'; return; }
+      } catch (x) { console.warn(x); err.textContent = '😕 אין חיבור לשרת כרגע. נסו שוב עוד רגע'; btn.disabled = false; btn.textContent = '🏡 יצירת הבית'; return; }
       useState({ code, records: {}, outbox: {}, cursor: null });
       const mid = uid(); S.meId = mid;
       const list = [['meta', { id: 'meta', name: home }], ['member', { id: mid, name, emoji: emo, color: 'lav', created: Date.now() }]];

@@ -207,7 +207,7 @@
     'כפתור הירח מחליף מצב תצוגה. את כפתור הנגישות העגול אפשר לגרור לכל מקום.': 'The moon button switches the display mode. You can drag the round accessibility button anywhere.', 'יאללה, הבנתי': 'Got it, let\'s go', '❓ לשאלות נפוצות': '❓ FAQ',
     '✨ בית חדש': '✨ New home', 'איך קוראים לבית?': 'What\'s the home called?', 'למשל: הבית של משפחת לוי': 'e.g. The Levi family home', 'ואיך קוראים לך?': 'And what\'s your name?', 'בחרו דמות': 'Pick an avatar',
     '💡 להוסיף משימות בית מומלצות': '💡 Add recommended chores', 'כלים, כביסה, שאיבה, מצעים ועוד. אפשר לערוך אחר כך': 'Dishes, laundry, vacuuming, sheets and more. You can edit them later', '🏡 יצירת הבית': '🏡 Create the home',
-    'צריך למלא את שם הבית ואת השם שלך 🙂': 'Please fill in the home name and your name 🙂', '⏳ רגע...': '⏳ One moment...', '😕 לא הצלחנו להתחבר לשרת. כדאי לבדוק אינטרנט ואת הגדרות Supabase ב-config.js': '😕 Couldn\'t reach the server. Check your internet and the Supabase settings in config.js',
+    'צריך למלא את שם הבית ואת השם שלך 🙂': 'Please fill in the home name and your name 🙂', '⏳ רגע...': '⏳ One moment...', 
     '🏡 הבית': '🏡 The home', 'מוכן!': 'is ready!', 'עכשיו מזמינים את בני הבית': 'Now invite your family', '🔑 הצטרפות לבית': '🔑 Join a home', 'קוד הבית (6 תווים)': 'Home code (6 characters)', '🚪 כניסה': '🚪 Join',
     'הקוד צריך להיות באורך 6 תווים': 'The code needs to be 6 characters', '⏳ מחפשים את הבית...': '⏳ Looking for the home...', '🤔 לא מצאנו בית עם הקוד הזה. כדאי לבדוק שוב': '🤔 No home with this code. Please check again',
     '😕 אין חיבור לשרת כרגע. נסו שוב עוד רגע': '😕 Can\'t reach the server right now. Try again in a moment', '➕ מה מוסיפים?': '➕ What are we adding?', 'משהו שצריך לעשות בבית': 'Something to do at home', 'פריט לקניות': 'Shopping item',
