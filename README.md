@@ -27,6 +27,9 @@
   and every change shows up for everyone within seconds, even after being offline.
 </p>
 
+<!-- new -->
+<p align="center"><a href="https://noyaadivi.github.io/nestly/"><b>✨ New:</b></a> ⏱️ Quick round: 5, 10 or 15 minutes, one chore at a time</p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><a href="app.js"><b>🧹 Smart chores</b></a><br><sub>recurring, rotating, with points</sub></td>

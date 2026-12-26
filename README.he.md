@@ -29,6 +29,9 @@
   וכל שינוי מופיע אצל כולם תוך שניות, גם אחרי זמן בלי אינטרנט.
 </p>
 
+<!-- new -->
+<p align="center"><a href="https://noyaadivi.github.io/nestly/"><b>✨ חדש:</b></a> ⏱️ סיבוב זריז: 5, 10 או 15 דקות, משימה אחת בכל פעם</p>
+
 <table align="center" dir="rtl">
   <tr>
     <td align="center" width="25%"><a href="app.js"><b>🧹 משימות חכמות</b></a><br><sub>חוזרות, בתורנות ועם נקודות</sub></td>

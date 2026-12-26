@@ -485,6 +485,7 @@ homeView.body = () => {
     <button class="stat s-shop" data-go="shop"><span class="n">🛒 ${shopN}</span><span class="l">${shopN === 1 ? 'פריט ברשימה' : 'פריטים ברשימה'}</span></button>
     <button class="stat s-pts" data-go="family"><span class="n">⭐ ${wp[S.meId] || 0}</span><span class="l">הנקודות שלי השבוע</span></button>
   </div>
+  <button class="quick-go" data-act="quick"><span class="qg-e" aria-hidden="true">⏱️</span><span><b>סיבוב זריז</b><small>כמה דקות, כמה משימות, מוזיקה ויאללה</small></span><span class="qg-a" aria-hidden="true">←</span></button>
   <section class="card"><div class="card-h"><h2>📌 מחכה לי היום</h2><button class="link-btn" data-go="tasks">לכל המשימות ←</button></div>
     ${mine.length ? `<ul class="list">${mine.map(taskCard).join('')}</ul>` : `<div class="empty"><span class="big">🌈</span>אין משימות שמחכות לך היום. איזה כיף!</div>`}</section>
   <section class="card"><div class="card-h"><h2>🏆 אלופי השבוע</h2><span class="muted" style="font-size:.85rem">מתאפס כל יום ראשון</span></div>
@@ -493,6 +494,45 @@ homeView.body = () => {
     ${feed.length ? `<ul class="feed">${feed.map(l => { const w = member(l.memberId); return `<li>${avatar(w, 'sm')}<span><b>${esc(w?.name || 'מישהו')}</b> ${esc(l.emoji || '✨')} ${esc(l.title)} <span class="muted">+${l.points}</span></span><time datetime="${l.at}">${ago(l.at)}</time></li>`; }).join('')}</ul>` : `<div class="empty"><span class="big">🐣</span>עוד לא סומנו משימות. הראשון/ה שמסמנים מקבלים קונפטי!</div>`}</section>
   ${credit}`;
 };
+
+/* ----- QUICK ROUND: a few minutes against the clock, one chore at a time ----- */
+let quick = null;
+const quickPool = () => { const td = today(); return activeTasks().filter(t => (isMine(t) || t.assignee === 'any') && (!t.due || t.due <= addDays(td, 1))).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (a.effort || 2) - (b.effort || 2)); };
+function quickSheet() {
+  clearInterval(quick?.tick); quick = null;
+  const n = quickPool().length;
+  sheet(n ? `<div class="qk"><div class="qk-art" aria-hidden="true">🧽<i>🫧</i><i>✨</i><i>🫧</i></div><h2 id="sheet-title">⏱️ סיבוב זריז</h2><p class="muted">בוחרים זמן, ומקבלים משימה אחת בכל פעם</p><p><b>${n}</b> <span>משימות מחכות לסיבוב</span></p>
+    <div class="qk-t">${[5, 10, 15].map(m => `<button class="btn soft" data-act="quick-start" data-m="${m}"><b>${m}</b> <span>דקות</span></button>`).join('')}</div></div>`
+    : `<div class="qk"><div class="qk-art" aria-hidden="true">🛋️<i>✨</i><i>🌈</i><i>✨</i></div><h2 id="sheet-title">הכל נקי!</h2><p class="muted">אין משימות שמחכות לסיבוב. אפשר לנוח, או להוסיף משימה</p><button class="btn primary" data-act="templates">💡 רעיונות למשימות</button></div>`);
+}
+function quickStart(m) {
+  quick = { end: Date.now() + m * 6e4, len: m * 6e4, queue: quickPool().map(t => t.id), done: 0, pts: 0 };
+  quickNext(); quick.tick = setInterval(quickTick, 500);
+}
+function quickTick() {
+  if (!quick) return;
+  const el = $('#qk-time'); if (!dlg.open || !el) { clearInterval(quick.tick); quick = null; return; }
+  const left = Math.max(0, quick.end - Date.now()), s = Math.ceil(left / 1000);
+  el.textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; $('.qk-ring').style.setProperty('--p', left / quick.len * 100);
+  if (!left) quickEnd();
+}
+function quickNext() {
+  const t = quick.queue.map(rec).find(x => x && !x.done);
+  if (!t) return quickEnd();
+  const r = room(t.room);
+  sheet(`<div class="qk"><h2 id="sheet-title" class="sr">סיבוב זריז</h2><div class="qk-ring" style="--p:100"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44" pathLength="100"/></svg><b id="qk-time" role="timer"></b></div>
+    <div class="qk-task"><span class="qk-e" aria-hidden="true">${esc(t.emoji || '✨')}</span><b>${esc(t.title)}</b><small><span>${r.e} ${esc(r.n)}</span> · ⭐ ${POINTS[t.effort] || 10}</small></div>
+    <div class="qk-b"><button class="btn primary" data-act="quick-done" data-id="${t.id}">✓ עשיתי</button><button class="btn soft" data-act="quick-skip" data-id="${t.id}">⏭️ אחר כך</button></div>
+    <p class="qk-n">${'🫧'.repeat(Math.min(quick.done, 10)) || '&nbsp;'}</p><button class="link-btn" data-act="quick-end">סיום הסיבוב</button></div>`);
+  quickTick();
+}
+function quickEnd() {
+  if (!quick) return;
+  const { done, pts } = quick; clearInterval(quick.tick); quick = null;
+  sheet(`<div class="qk"><div class="qk-art" aria-hidden="true">${done ? '🏆' : '☕'}<i>✨</i><i>🫧</i><i>✨</i></div><h2 id="sheet-title">${done ? 'איזה סיבוב!' : 'נגמר הסיבוב'}</h2>
+    ${done ? `<div class="qk-sum"><div><b>${done}</b><small>משימות שהושלמו</small></div><div><b>+${pts}</b><small>נקודות</small></div></div>` : '<p class="muted">לא נורא, גם לנוח זה חשוב</p>'}
+    <div class="qk-b"><button class="btn primary" data-act="quick">🔁 עוד סיבוב</button><button class="btn soft" data-act="close">סגירה</button></div></div>`);
+}
 
 /* ----- TASKS ----- */
 let tFilter = 'week', tRoom = 'all', showDone = false;
@@ -1008,7 +1048,7 @@ familyView.body = () => {
     : CLOUD ? `<section class="card code-box"><h2>💌 מזמינים את בני הבית</h2><p style="margin:6px 0 0">שולחים קישור או קוד, וכל אחד מצטרף מהטלפון שלו</p>
     <div class="code" aria-label="קוד הבית: ${S.code.split('').join(' ')}">${fmtCode(S.code)}</div>
     <div class="code-actions"><button class="btn" data-act="copy-code">📋 העתקת קוד</button><button class="btn" data-act="copy-link">🔗 העתקת קישור</button><a class="btn" href="https://wa.me/?text=${encodeURIComponent(EN() ? `🏡 Come join our home "${homeName()}" on Nestly! Shared chores and shopping list\n${joinLink()}\nCode: ${fmtCode(S.code)}` : `🏡 בואו להצטרף לבית "${homeName()}" ב-Nestly! משימות ורשימת קניות משותפת\n${joinLink()}\nקוד: ${fmtCode(S.code)}`)}" target="_blank" rel="noopener">💬 וואטסאפ</a></div>
-    <div class="qr" id="qr" aria-label="קוד QR להצטרפות" role="img" hidden></div></section>`
+    <div class="qk" id="qr" aria-label="קוד QR להצטרפות" role="img" hidden></div></section>`
     : `<section class="card"><h2>💌 הזמנת בני הבית</h2><div class="note">🔒 כרגע האפליקציה שומרת הכל רק במכשיר הזה. כדי שכל בני הבית יוכלו להצטרף בקישור או בקוד ולראות את אותה רשימה, צריך לחבר את Supabase פעם אחת (לפי ההוראות ב-README). עד אז אפשר להוסיף את בני הבית ידנית ולנהל הכל מכאן.</div></section>`}
   <section class="card"><div class="card-h"><h2>👪 בני הבית (${ms.length})</h2><button class="link-btn" data-act="add-member">➕ הוספה</button></div>
     ${ms.map((m, i) => `<div class="member ${pop('m' + m.id)}" style="--i:${i}">${avatar(m, 'lg')}<div class="nm"><b>${esc(m.name)}${m.id === S.meId ? '<span class="me-tag">אני</span>' : ''}</b><small>⭐ ${wp[m.id] || 0} השבוע · ✅ ${done[m.id] || 0} משימות בסך הכל</small></div><button class="link-btn" data-act="edit-member" data-id="${m.id}" aria-label="עריכת ${esc(m.name)}">✏️</button></div>`).join('')}</section>
@@ -1193,6 +1233,15 @@ document.addEventListener('click', e => {
     case 'edit-task': taskSheet(id); break;
     case 'del-task': { const t = clone(rec(id)); del(id); closeSheet(); toast(`🗑️ "${esc(t.title)}" נמחקה`, { undo: () => put('task', t) }); break; }
     case 'templates': templatesSheet(); break;
+    case 'quick': quickSheet(); break;
+    case 'quick-start': quickStart(+a.dataset.m); break;
+    case 'quick-skip': if (quick) { quick.queue = quick.queue.filter(x => x !== id); quickNext(); } break;
+    case 'quick-end': quickEnd(); break;
+    case 'quick-done': {
+      if (!quick || a.disabled) break;
+      a.disabled = true; const t = rec(id); quick.done++; quick.pts += POINTS[t?.effort] || 10; quick.queue = quick.queue.filter(x => x !== id);
+      completeTask(id); a.closest('.qk').classList.add('yay'); setTimeout(() => quick && quickNext(), calm() ? 50 : 750); break;
+    }
     case 'add-tpl': {
       if (a.classList.contains('added')) break;
       const t = tplTask(+a.dataset.i); put('task', t); a.classList.add('added', 'pop'); a.setAttribute('aria-disabled', 'true'); a.lastElementChild.textContent = '✓';

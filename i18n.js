@@ -11,6 +11,10 @@
     'ראשון': 'Sunday', 'שני': 'Monday', 'שלישי': 'Tuesday', 'רביעי': 'Wednesday', 'חמישי': 'Thursday', 'שישי': 'Friday', 'שבת': 'Saturday',
     'א׳': 'Sun', 'ב׳': 'Mon', 'ג׳': 'Tue', 'ד׳': 'Wed', 'ה׳': 'Thu', 'ו׳': 'Fri', 'ש׳': 'Sat',
     'בלי תאריך': 'No date', 'מאתמול': 'Since yesterday', 'היום': 'Today', 'מחר': 'Tomorrow', 'עכשיו': 'Just now', 'אתמול': 'Yesterday', 'לפני שעה': 'An hour ago',
+    // quick round
+    'סיבוב זריז': 'Quick round', 'כמה דקות, כמה משימות, מוזיקה ויאללה': 'A few minutes, a few chores, music on and go', '⏱️ סיבוב זריז': '⏱️ Quick round', 'בוחרים זמן, ומקבלים משימה אחת בכל פעם': 'Pick a time and get one chore at a time',
+    'משימות מחכות לסיבוב': 'chores ready for a round', 'דקות': 'min', 'הכל נקי!': 'All clean!', 'אין משימות שמחכות לסיבוב. אפשר לנוח, או להוסיף משימה': 'No chores are waiting for a round. Rest, or add one', '💡 רעיונות למשימות': '💡 Chore ideas',
+    '✓ עשיתי': '✓ Done', '⏭️ אחר כך': '⏭️ Later', 'סיום הסיבוב': 'End the round', 'איזה סיבוב!': 'What a round!', 'נגמר הסיבוב': 'The round is over', 'משימות שהושלמו': 'chores done', 'נקודות': 'points', 'לא נורא, גם לנוח זה חשוב': 'Never mind, resting matters too', '🔁 עוד סיבוב': '🔁 Another round', 'סגירה': 'Close',
     // rooms
     'מטבח': 'Kitchen', 'סלון': 'Living room', 'אמבטיה': 'Bathroom', 'כביסה': 'Laundry', 'חדרים': 'Bedrooms', 'מרפסת וחצר': 'Balcony & yard', 'חיות': 'Pets', 'כללי': 'General',
     'גינה': 'Garden', 'רכב': 'Car', 'חדר ילדים': 'Kids room', 'חדר עבודה': 'Office', 'פינת אוכל': 'Dining area', 'כניסה': 'Entrance', 'מחסן': 'Storage', 'בריכה': 'Pool', 'שירותי אורחים': 'Guest toilet',

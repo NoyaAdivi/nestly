@@ -1,5 +1,5 @@
-const V = 'nestly-v37';
-const SHELL = ['./', 'index.html', 'styles.css', 'theme.css', 'theme.js', 'app.js', 'config.js', 'noya-kit.js', 'noya-app.js', 'fx.js', 'faq.js', 'i18n.js', 'icon.svg', 'logo.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
+const V = 'nestly-v38';
+const SHELL = ['./', 'index.html', 'styles.css', 'theme.css', 'theme.js', 'app.js', 'config.js', 'noya-kit.js', 'noya-app.js', 'play.js', 'play.css', 'fx.js', 'faq.js', 'i18n.js', 'icon.svg', 'logo.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
